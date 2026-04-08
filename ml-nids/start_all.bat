@@ -1,0 +1,16 @@
+@echo off
+echo Starting ML NIDS System...
+
+echo Starting Node.js Backend Engine...
+start cmd /k "cd backend && npm start"
+
+echo Starting ML Flask Interface...
+start cmd /k "call venv\Scripts\activate.bat && python ml-api\app.py"
+
+echo Starting React Dashboard GUI...
+start cmd /k "cd frontend && npm run dev"
+
+echo Starting Python Packet Analyzer...
+start cmd /k "call venv\Scripts\activate.bat && python sniffer\sniffer.py"
+
+echo All components launched successfully! Check the opened terminals.
